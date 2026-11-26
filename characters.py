@@ -24,8 +24,6 @@ class RoleType(Enum):
 
 
 """Class to delcare the characters checks & base information"""
-
-
 class Character:
     def __init__(self, name, role, role_type, is_alive,):
         self.name = name
@@ -79,8 +77,39 @@ class Char_Stats:
             current.hp = min((current.hp + heal), current.max_hp)
 
 
-"""Class initialisation"""
+"""Class to declare and initialise the visual aspects of the characters"""
+class Char_Visual:
+    def __init__(self, position, healthy_sprite, injured_sprite):
+        self.position = position
+        self.healthy_sprite = healthy_sprite
+        self.injured_sprite = injured_sprite
+"""Class Stats and combat information"""
+class Char_Stats:
+    def __init__(self, max_hp, hp, cur_ac, ac, at_mod, dmg, dmg_dice):
+        self.max_hp = max_hp
+        self.hp = hp
+        self.cur_ac = cur_ac
+        self.ac = ac
+        self.at_mod = at_mod
+        self.dmg = dmg
+        self.dmg_dice = dmg_dice
+    
+    def attack(self, target):
+        hit = dice.D20.roll() + (self.at_mod)
+        if hit >= (target.cur_ac):
+            self.damage(target)
+        return hit
 
+    def damage(self, target):
+        (target).hp = (target.hp) - (self.dmg.roll())
+
+    def dodge(current):
+        current.cur_ac = (current.ac) + ((current.ac) // 2)
+
+    def heal(current):
+        if current.hp < current.max_hp:
+            heal = random.randint(1, ((current.max_hp) // 3))
+            current.hp = min((current.hp + heal), current.max_hp)
 
 class Fighter(Character, Char_Visual, Char_Stats):
     def __init__(self, name):
