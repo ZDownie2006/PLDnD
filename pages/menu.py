@@ -10,17 +10,19 @@ def select_player_count(start_menu_pad, i):
     key_press = ""
     player_count = 1
     enemy_count = 2
+    player_count_min = 1;
+    player_count_max = 4;
 
     start_menu_pad.addstr(i + 7, pos_mid + 3, ">")
 
     while key_press not in (curses.KEY_ENTER, 10, 13):
         start_menu_pad.addstr(i + 7, pos_mid, str(player_count))
-        if player_count > 1 and player_count < 4:
+        if player_count > player_count_min and player_count < player_count_max:
             start_menu_pad.addstr(i + 7, pos_mid - 3, "<")
             start_menu_pad.addstr(i + 7, pos_mid + 3, ">")
-        elif player_count == 1:
+        elif player_count == player_count_min:
             start_menu_pad.addstr(i + 7, pos_mid - 3, " ")
-        elif player_count == 4:
+        elif player_count == player_count_max:
             start_menu_pad.addstr(i + 7, pos_mid + 3, " ")
 
         start_menu_pad.refresh(0, 0, 0, 0, curses.LINES - 1 , curses.COLS - 1)
@@ -28,11 +30,11 @@ def select_player_count(start_menu_pad, i):
 
         match (key_press):
             case 68:
-                if player_count > 1:
+                if player_count > player_count_min:
                     player_count -= 1
                     start_menu_pad.addstr(i + 7, pos_mid - 3, "<")
             case 67:
-                if player_count < 4:
+                if player_count < player_count_max:
                     player_count += 1
                     start_menu_pad.addstr(i + 7, pos_mid + 3, ">")
 
