@@ -27,11 +27,7 @@ class RoleType(Enum):
 
 
 class Character:
-<<<<<<< HEAD
     def __init__(self, name, role, role_type, is_alive,):
-=======
-    def __init__(self, name, role, role_type, max_hp, hp, cur_ac, ac, at_mod, dmg, dmg_dice, is_alive,):
->>>>>>> 995e5c1 (refactor: changed dmg to random roll, add new dice and edited menu)
         self.name = name
         self.role = role
         self.role_type = role_type
@@ -64,11 +60,6 @@ class Char_Stats:
         self.at_mod = at_mod
         self.dmg = dmg
         self.dmg_dice = dmg_dice
-<<<<<<< HEAD
-=======
-        self.initiative = dice.D20.roll()
-        self.is_alive = is_alive
->>>>>>> 995e5c1 (refactor: changed dmg to random roll, add new dice and edited menu)
 
     def attack(self, target):
         hit = dice.D20.roll() + (self.at_mod)
@@ -98,16 +89,6 @@ class Fighter(Character, Char_Visual, Char_Stats):
             name,
             role="Fighter",
             role_type="Player",
-<<<<<<< HEAD
-=======
-            max_hp=15,
-            hp=15,
-            cur_ac=14,
-            ac=14,
-            at_mod=3,
-            dmg=dice.D8,
-            dmg_dice="D8",
->>>>>>> 995e5c1 (refactor: changed dmg to random roll, add new dice and edited menu)
             is_alive=True,)
         Char_Visual.__init__(
             self,
@@ -133,16 +114,6 @@ class Mage(Character, Char_Visual, Char_Stats):
             name,
             role="Mage",
             role_type="Player",
-<<<<<<< HEAD
-=======
-            max_hp=10,
-            hp=10,
-            cur_ac=12,
-            ac=12,
-            at_mod=6,
-            dmg=dice.D6,
-            dmg_dice="D6",
->>>>>>> 995e5c1 (refactor: changed dmg to random roll, add new dice and edited menu)
             is_alive=True,)
         Char_Visual.__init__(
             self,
@@ -169,16 +140,6 @@ class Goblin(Character, Char_Visual, Char_Stats):
             name,
             role="Goblin",
             role_type="Enemy",
-<<<<<<< HEAD
-=======
-            max_hp=12,
-            hp=12,
-            cur_ac=14,
-            ac=14,
-            at_mod=6,
-            dmg=dice.D4,
-            dmg_dice="D4",
->>>>>>> 995e5c1 (refactor: changed dmg to random roll, add new dice and edited menu)
             is_alive=True,)
         Char_Visual.__init__(
             self,
@@ -204,16 +165,6 @@ class Demon(Character, Char_Visual, Char_Stats):
             name,
             role="Demon",
             role_type="Enemy",
-<<<<<<< HEAD
-=======
-            max_hp=15,
-            hp=15,
-            cur_ac=12,
-            ac=12,
-            at_mod=4,
-            dmg=dice.D6,
-            dm_dice="D6",
->>>>>>> 995e5c1 (refactor: changed dmg to random roll, add new dice and edited menu)
             is_alive=True,)
         Char_Visual.__init__(
             self,
