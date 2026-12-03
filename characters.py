@@ -23,11 +23,35 @@ class RoleType(Enum):
     ENEMY = 2
 
 
+"""Class to delcare the characters checks & base information"""
 class Character:
-    def __init__(self, name, role, role_type, max_hp, hp, cur_ac, ac, at_mod, dmg, dmg_dice, is_alive,):
+    def __init__(self, name, role, role_type, is_alive,):
         self.name = name
         self.role = role
         self.role_type = role_type
+        self.initiative = dice.D20.roll()
+        self.is_alive = is_alive
+
+    def __str__(self):
+        print(self.name)
+
+
+
+"""Class to declare and initialise the visual aspects of the characters"""
+
+
+class Char_Visual:
+    def __init__(self, position, healthy_sprite, injured_sprite):
+        self.position = position
+        self.healthy_sprite = healthy_sprite
+        self.injured_sprite = injured_sprite
+
+
+"""Class Stats and combat information"""
+
+
+class Char_Stats:
+    def __init__(self, max_hp, hp, cur_ac, ac, at_mod, dmg, dmg_dice):
         self.max_hp = max_hp
         self.hp = hp
         self.cur_ac = cur_ac
@@ -35,8 +59,6 @@ class Character:
         self.at_mod = at_mod
         self.dmg = dmg
         self.dmg_dice = dmg_dice
-        self.initiative = dice.D20.roll()
-        self.is_alive = is_alive
 
     def attack(self, target):
         hit = dice.D20.roll() + (self.at_mod)
@@ -55,71 +77,56 @@ class Character:
             heal = random.randint(1, ((current.max_hp) // 3))
             current.hp = min((current.hp + heal), current.max_hp)
 
-    def __str__(self):
-        print(self.name)
 
-    @property
-    def name(self) -> str:
-        return self.__name
-
-    @name.setter
-    def name(self, name: str) -> str:
-        self.__name = name
-
-    @property
-    def role(self) -> str:
-        return self.__role
-
-    @role.setter
-    def role(self, role: str) -> str:
-        self.__role = role
-
-    @property
-    def role_type(self) -> str:
-        return self.__role_type
-
-    @role_type.setter
-    def role_type(self, role_type: str) -> str:
-        self.__role_type = role_type
-
-    @property
-    def at_mod(self) -> int:
-        return self.__at_mod
-
-    @at_mod.setter
-    def at_mod(self, at_mod: int) -> int:
-        self.__at_mod = at_mod
-
-    @property
-    def dmg(self) -> int:
-        return self.__dmg
-
-    @dmg.setter
-    def dmg(self, dmg: int) -> int:
-        self.__dmg = dmg
-
-    @property
-    def initiative(self) -> int:
-        return self.__initiative
-
-    @initiative.setter
-    def initiative(self, initiative: int) -> int:
-        self.__initiative = initiative
-
+"""Class to declare and initialise the visual aspects of the characters"""
 class Char_Visual:
     def __init__(self, position, healthy_sprite, injured_sprite):
         self.position = position
         self.healthy_sprite = healthy_sprite
         self.injured_sprite = injured_sprite
+"""Class Stats and combat information"""
+class Char_Stats:
+    def __init__(self, max_hp, hp, cur_ac, ac, at_mod, dmg, dmg_dice):
+        self.max_hp = max_hp
+        self.hp = hp
+        self.cur_ac = cur_ac
+        self.ac = ac
+        self.at_mod = at_mod
+        self.dmg = dmg
+        self.dmg_dice = dmg_dice
+    
+    def attack(self, target):
+        hit = dice.D20.roll() + (self.at_mod)
+        if hit >= (target.cur_ac):
+            self.damage(target)
+        return hit
 
+    def damage(self, target):
+        (target).hp = (target.hp) - (self.dmg.roll())
 
-class Fighter(Character, Char_Visual):
+    def dodge(current):
+        current.cur_ac = (current.ac) + ((current.ac) // 2)
+
+    def heal(current):
+        if current.hp < current.max_hp:
+            heal = random.randint(1, ((current.max_hp) // 3))
+            current.hp = min((current.hp + heal), current.max_hp)
+
+class Fighter(Character, Char_Visual, Char_Stats):
     def __init__(self, name):
         Character.__init__(
             self,
             name,
             role="Fighter",
             role_type="Player",
+            is_alive=True,)
+        Char_Visual.__init__(
+            self,
+            position=(),
+            healthy_sprite="😎",
+            injured_sprite="🤕",)
+        Char_Stats.__init__(
+            self,
             max_hp=15,
             hp=15,
             cur_ac=14,
@@ -127,27 +134,16 @@ class Fighter(Character, Char_Visual):
             at_mod=3,
             dmg=dice.D8,
             dmg_dice="D8",
-            is_alive=True,)
-        Char_Visual.__init__(
-            self,
-            position=(),
-            healthy_sprite="😎",
-            injured_sprite="🤕",)
+        )
 
-class Mage(Character, Char_Visual):
+
+class Mage(Character, Char_Visual, Char_Stats):
     def __init__(self, name):
         Character.__init__(
             self,
             name,
             role="Mage",
             role_type="Player",
-            max_hp=10,
-            hp=10,
-            cur_ac=12,
-            ac=12,
-            at_mod=6,
-            dmg=dice.D6,
-            dmg_dice="D6",
             is_alive=True,)
         Char_Visual.__init__(
             self,
@@ -155,15 +151,33 @@ class Mage(Character, Char_Visual):
             healthy_sprite="🔮",
             injured_sprite="🤢",
         )
+        Char_Stats.__init__(
+            self,
+            max_hp=10,
+            hp=10,
+            cur_ac=12,
+            ac=12,
+            at_mod=6,
+            dmg=dice.D6,
+            dmg_dice="D6",
+        )
 
 
-class Goblin(Character, Char_Visual):
+class Goblin(Character, Char_Visual, Char_Stats):
     def __init__(self, name):
         Character.__init__(
             self,
             name,
             role="Goblin",
             role_type="Enemy",
+            is_alive=True,)
+        Char_Visual.__init__(
+            self,
+            position=(),
+            healthy_sprite="👺",
+            injured_sprite="🐸",)
+        Char_Stats.__init__(
+            self,
             max_hp=12,
             hp=12,
             cur_ac=14,
@@ -171,15 +185,10 @@ class Goblin(Character, Char_Visual):
             at_mod=6,
             dmg=dice.D4,
             dmg_dice="D4",
-            is_alive=True,)
-        Char_Visual.__init__(
-            self,
-            position=(),
-            healthy_sprite="👺",
-            injured_sprite="🐸",)
+        )
 
 
-class Demon(Character, Char_Visual):
+class Demon(Character, Char_Visual, Char_Stats):
     def __init__(self, name):
         Character.__init__(
             self,
@@ -199,6 +208,16 @@ class Demon(Character, Char_Visual):
             position=(),
             healthy_sprite="😈",
             injured_sprite="👿",)
+        Char_Stats.__init__(
+            self,
+            max_hp=15,
+            hp=15,
+            cur_ac=12,
+            ac=12,
+            at_mod=4,
+            dmg=dice.D6,
+            dmg_dice="D6",
+        )
 
 
 class RoleCharacterCount():
@@ -216,8 +235,6 @@ class Names:
     def enemy_name():
         names = ["Boggard", "Asmodeus", "Lut", "Lucifer", "Gricko"]
         return (random.choice(names))
-
-
 
 
 def create_character(role_type, role):
