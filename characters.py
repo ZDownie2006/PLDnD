@@ -36,6 +36,7 @@ class Character:
         print(self.name)
 
 
+
 """Class to declare and initialise the visual aspects of the characters"""
 
 
