@@ -22,7 +22,10 @@ class RoleType(Enum):
     PLAYER = 1
     ENEMY = 2
 
+
 """Class to delcare the characters checks & base information"""
+
+
 class Character:
     def __init__(self, name, role, role_type, is_alive,):
         self.name = name
@@ -35,8 +38,9 @@ class Character:
         print(self.name)
 
 
-
 """Class to declare and initialise the visual aspects of the characters"""
+
+
 class Char_Visual:
     def __init__(self, position, healthy_sprite, injured_sprite):
         self.position = position
@@ -45,6 +49,8 @@ class Char_Visual:
 
 
 """Class Stats and combat information"""
+
+
 class Char_Stats:
     def __init__(self, max_hp, hp, cur_ac, ac, at_mod, dmg, dmg_dice):
         self.max_hp = max_hp
@@ -54,7 +60,7 @@ class Char_Stats:
         self.at_mod = at_mod
         self.dmg = dmg
         self.dmg_dice = dmg_dice
-    
+
     def attack(self, target):
         hit = dice.D20.roll() + (self.at_mod)
         if hit >= (target.cur_ac):
@@ -74,6 +80,8 @@ class Char_Stats:
 
 
 """Class initialisation"""
+
+
 class Fighter(Character, Char_Visual, Char_Stats):
     def __init__(self, name):
         Character.__init__(
@@ -97,6 +105,7 @@ class Fighter(Character, Char_Visual, Char_Stats):
             dmg=dice.D8,
             dmg_dice="D8",
         )
+
 
 class Mage(Character, Char_Visual, Char_Stats):
     def __init__(self, name):
@@ -189,8 +198,6 @@ class Names:
     def enemy_name():
         names = ["Boggard", "Asmodeus", "Lut", "Lucifer", "Gricko"]
         return (random.choice(names))
-
-
 
 
 def create_character(role_type, role):
