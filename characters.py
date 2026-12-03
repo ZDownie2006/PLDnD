@@ -78,40 +78,6 @@ class Char_Stats:
             current.hp = min((current.hp + heal), current.max_hp)
 
 
-"""Class to declare and initialise the visual aspects of the characters"""
-class Char_Visual:
-    def __init__(self, position, healthy_sprite, injured_sprite):
-        self.position = position
-        self.healthy_sprite = healthy_sprite
-        self.injured_sprite = injured_sprite
-"""Class Stats and combat information"""
-class Char_Stats:
-    def __init__(self, max_hp, hp, cur_ac, ac, at_mod, dmg, dmg_dice):
-        self.max_hp = max_hp
-        self.hp = hp
-        self.cur_ac = cur_ac
-        self.ac = ac
-        self.at_mod = at_mod
-        self.dmg = dmg
-        self.dmg_dice = dmg_dice
-    
-    def attack(self, target):
-        hit = dice.D20.roll() + (self.at_mod)
-        if hit >= (target.cur_ac):
-            self.damage(target)
-        return hit
-
-    def damage(self, target):
-        (target).hp = (target.hp) - (self.dmg.roll())
-
-    def dodge(current):
-        current.cur_ac = (current.ac) + ((current.ac) // 2)
-
-    def heal(current):
-        if current.hp < current.max_hp:
-            heal = random.randint(1, ((current.max_hp) // 3))
-            current.hp = min((current.hp + heal), current.max_hp)
-
 class Fighter(Character, Char_Visual, Char_Stats):
     def __init__(self, name):
         Character.__init__(
@@ -123,8 +89,12 @@ class Fighter(Character, Char_Visual, Char_Stats):
         Char_Visual.__init__(
             self,
             position=(),
-            healthy_sprite="😎",
-            injured_sprite="🤕",)
+            healthy_sprite=[" ___ ",
+                            "(0 0)",
+                            " \\_/ "],
+            injured_sprite=[" ___ ",
+                            "(X O)",
+                            " \\_/ "])
         Char_Stats.__init__(
             self,
             max_hp=15,
@@ -148,8 +118,12 @@ class Mage(Character, Char_Visual, Char_Stats):
         Char_Visual.__init__(
             self,
             position=(),
-            healthy_sprite="🔮",
-            injured_sprite="🤢",
+            healthy_sprite=["  ^  ",
+                            " /_\\ ",
+                            "(0 0)"],
+            injured_sprite=["     ",
+                            "</_\\ ",
+                            "(• •)"]
         )
         Char_Stats.__init__(
             self,
@@ -174,8 +148,12 @@ class Goblin(Character, Char_Visual, Char_Stats):
         Char_Visual.__init__(
             self,
             position=(),
-            healthy_sprite="👺",
-            injured_sprite="🐸",)
+            healthy_sprite=[" ___ ",
+                            "<0 0>",
+                            " \\v/ "],
+            injured_sprite=[" ___ ",
+                            "<0 *\\ ",
+                            " \\#/ "])
         Char_Stats.__init__(
             self,
             max_hp=12,
@@ -199,8 +177,12 @@ class Demon(Character, Char_Visual, Char_Stats):
         Char_Visual.__init__(
             self,
             position=(),
-            healthy_sprite="😈",
-            injured_sprite="👿",)
+            healthy_sprite=["|\\_/|",
+                            "(0 0)",
+                            " \\V/ "],
+            injured_sprite=["|\\__ ",
+                            "(0 #)",
+                            " \\_/ "])
         Char_Stats.__init__(
             self,
             max_hp=15,
