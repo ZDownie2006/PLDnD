@@ -7,14 +7,14 @@ PLDnD is a TUI (Terminal-User Interface) based around the common aspects of Dung
 Using Python and it's module `Curses`, creating a turn based combat game.
 
 ### Authors/Creators
-* Munya Murare
-* DziRare
+* Munya Murare:
+DziRare
 
-* Zac Downie
-* Zdownie2006 / Zdownie336
+* Zac Downie:
+Zdownie2006 / Zdownie336
 
-* Yasmin So
-* MissYasminSo / MissYasminSoHolberton
+* Yasmin So:
+MissYasminSo / MissYasminSoHolberton
 
 ### Dependencies
 
@@ -25,5 +25,3 @@ Using Python and it's module `Curses`, creating a turn based combat game.
 ### Usage
 * Practising OOP
 * fun project to present skills learnt at Holberton School
-
-> [!NOTE] Will be updating later for more clarification
