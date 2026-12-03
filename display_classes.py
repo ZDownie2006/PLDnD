@@ -177,16 +177,6 @@ class Button:
 
     def button_selected(self, window, selected):
         if selected:
-            window.addstr(
-                self.coordinates[0],
-                self.coordinates[1],
-                self.string,
-                self.highlighted_text,
-            )
+            window.addstr(self.coordinates[0], self.coordinates[1], self.string, self.highlighted_text)
         else:
-            window.addstr(
-                self.coordinates[0],
-                self.coordinates[1],
-                self.string,
-                self.standard_text,
-            )
+            window.addstr(self.coordinates[0], self.coordinates[1], self.string, self.standard_text)

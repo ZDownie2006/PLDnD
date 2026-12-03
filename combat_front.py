@@ -65,8 +65,9 @@ def fight_vis(window: curses.window):
         # Select action character is going to take
         curses.flushinp()
         actions = [0, 1, 2, 3]
+        action_weights = [3, 2, 1, 0]
         if active_character.role_type == "Enemy":
-            action = random.choices(actions, [3, 2, 1, 0], k=1)[0]
+            action = random.choices(actions, action_weights, k=1)[0]
             target = random.choice(player_list)
         else:
             action = options_window.select_action()
