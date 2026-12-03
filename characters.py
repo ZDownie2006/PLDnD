@@ -195,13 +195,6 @@ class Demon(Character, Char_Visual, Char_Stats):
             name,
             role="Demon",
             role_type="Enemy",
-            max_hp=15,
-            hp=15,
-            cur_ac=12,
-            ac=12,
-            at_mod=4,
-            dmg=dice.D6,
-            dmg_dice="D6",
             is_alive=True,)
         Char_Visual.__init__(
             self,
