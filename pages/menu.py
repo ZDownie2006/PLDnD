@@ -4,26 +4,25 @@ import random
 
 PAD_BUFFER = 100
 
-def select_player_count(start_menu_pad, i):
+def select_count(start_menu_pad, i):
 
     pos_mid = int(curses.COLS / 2)
     key_press = ""
-    player_count = 1
-    enemy_count = 2
-    player_count_min = 1
-    player_count_max = 4
+    count = 1
+    count_min = 1
+    count_max = 4
     line_location_y = i + 1
 
-    start_menu_pad.addstr(i + 1, pos_mid + 3, ">")
+    start_menu_pad.addstr(line_location_y, pos_mid + 3, ">")
 
     while key_press not in (curses.KEY_ENTER, 10, 13):
-        start_menu_pad.addstr(line_location_y, pos_mid, str(player_count))
-        if player_count > player_count_min and player_count < player_count_max:
+        start_menu_pad.addstr(line_location_y, pos_mid, str(count))
+        if count > player_count_min and player_count < player_count_max:
             start_menu_pad.addstr(line_location_y, pos_mid - 3, "<")
             start_menu_pad.addstr(line_location_y, pos_mid + 3, ">")
-        elif player_count == player_count_min:
+        elif count == player_count_min:
             start_menu_pad.addstr(line_location_y, pos_mid - 3, " ")
-        elif player_count == player_count_max:
+        elif count == player_count_max:
             start_menu_pad.addstr(line_location_y, pos_mid + 3, " ")
 
         start_menu_pad.refresh(0, 0, 0, 0, curses.LINES - 1 , curses.COLS - 1)
@@ -31,15 +30,15 @@ def select_player_count(start_menu_pad, i):
 
         match (key_press):
             case 68:
-                if player_count > player_count_min:
-                    player_count -= 1
+                if count > player_count_min:
+                    count -= 1
                     start_menu_pad.addstr(line_location_y, pos_mid - 3, "<")
             case 67:
-                if player_count < player_count_max:
-                    player_count += 1
+                if count < player_count_max:
+                    count += 1
                     start_menu_pad.addstr(line_location_y, pos_mid + 3, ">")
 
-    return player_count
+    return count
 
 def start():
 
@@ -66,17 +65,17 @@ def start():
         start_menu_pad.addstr(printer_location_y + 1, pos_mid - int(len(line)/2) , line)
         printer_location_y = printer_location_y + 1
 
-    player_count = select_player_count(start_menu_pad, printer_location_y)
+    count = select_player_count(start_menu_pad, printer_location_y)
     printer_location_y = printer_location_y + 3
 
     start_menu_pad.addstr(printer_location_y , pos_mid - int(len("Enemy")/2) , "Enemy")
     start_menu_pad.refresh(0, 0, 0, 0, curses.LINES - 1 , curses.COLS - 1)
 
-    enemy_count = select_player_count(start_menu_pad, printer_location_y)
+    enemy_count = select_count(start_menu_pad, printer_location_y)
 
-    return player_count, enemy_count
+    return count, enemy_count
 
-def set_char_stat(player_count, enemy_count):
+def set_char_stat(count, enemy_count):
 
     curses.curs_set(0)
     character_stat_pad = curses.newpad(curses.LINES + PAD_BUFFER, curses.COLS + PAD_BUFFER)
@@ -86,7 +85,7 @@ def set_char_stat(player_count, enemy_count):
         [""]
     ]
 
-    for _ in range(player_count):
+    for _ in range(count):
         characters.create_character(characters.RoleType.PLAYER.value, random.randint(1,2))
     for _ in range(enemy_count):
         characters.create_character(characters.RoleType.ENEMY.value, random.randint(1,2))
