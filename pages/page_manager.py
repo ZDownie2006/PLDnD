@@ -12,13 +12,17 @@ class Page(Enum):
 
 
 class PageManager:
+
+    player_count = 1
+    enemy_count = 2
+
     def manage(window, current_page):
         match current_page:
             case Page.START:
-                menu.start()
+                PageManager.player_count, PageManager.enemy_count = menu.start()
                 current_page = PageManager.turn_page(window, current_page)
             case Page.MENU:
-                menu.set_char_stat()
+                menu.set_char_stat(PageManager.player_count, PageManager.enemy_count)
                 current_page = PageManager.turn_page(window, current_page)
             case Page.COMBAT:
                 combat_front.fight_vis(window)
